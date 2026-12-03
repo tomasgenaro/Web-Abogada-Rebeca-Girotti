@@ -1,0 +1,24 @@
+name: Verificar sitio
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  sitio:
+    name: Pruebas del sitio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validar JavaScript
+        run: node --check js/main.js
+      - name: Verificar el sitio
+        run: node --test tests/check-site.mjs
