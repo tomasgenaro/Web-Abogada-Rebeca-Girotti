@@ -214,6 +214,21 @@ test("incluye SEO técnico y datos estructurados", async () => {
   assert.match(await read("sitemap.xml"), /abogadarebecagirotti\.com\.ar/);
 });
 
+test("protege los datos de contacto que reciben los buscadores", async () => {
+  const html = await read("index.html");
+  const blocks = [...html.matchAll(/<script\b[^>]*\stype\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.equal(blocks.length, 1, "Revisar los bloques de datos estructurados de la portada");
+  const practice = JSON.parse(blocks[0][1]);
+  assert.equal(practice["@type"], "LegalService");
+  assert.equal(practice.telephone, "+54 2346 533826");
+  assert.equal(practice.email, "rebecagirottiabogada@gmail.com");
+  assert.ok(Array.isArray(practice.sameAs), "Se esperaba una lista de perfiles oficiales");
+  assert.deepEqual([...practice.sameAs].sort(), [
+    "https://www.instagram.com/abogadarebecagirotti/",
+    "https://www.linkedin.com/in/rebeca-girotti-a81581283/",
+  ]);
+});
+
 test("respeta accesibilidad y reducción de movimiento", async () => {
   const html = await read("index.html");
   const css = await read("css/styles.css");
