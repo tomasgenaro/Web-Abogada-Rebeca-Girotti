@@ -1,9 +1,7 @@
 (() => {
   "use strict";
 
-  const root = document.documentElement;
-  root.classList.remove("no-js");
-  root.classList.add("js");
+  document.documentElement.classList.add("js");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const header = document.querySelector("[data-header]");

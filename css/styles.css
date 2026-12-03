@@ -1490,10 +1490,6 @@ a {
 }
 
 @media (max-width: 640px) {
-  body {
-    font-size: 16px;
-  }
-
   .editorial-line {
     display: inline;
   }
@@ -1543,7 +1539,6 @@ a {
     font-size: clamp(1.5rem, 8vw, 2.1rem);
     line-height: 1.04;
     letter-spacing: -0.035em;
-    text-wrap: balance;
   }
 
   .hero-title-line,
@@ -1871,10 +1866,6 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
