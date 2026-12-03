@@ -83,7 +83,6 @@ test("publica las áreas y la presentación profesional solicitadas", async () =
   const html = await read("index.html");
   assert.match(html, /<h3>Usucapión<\/h3>/);
   assert.match(html, /Asesoramiento integral para regularizar la situación dominial de inmuebles mediante el&nbsp;proceso de usucapión\./);
-  assert.match(html, /consultar%20por%20una%20usucapi%C3%B3n/);
   assert.doesNotMatch(html, /divorcio/i);
   assert.match(html, /Soy Rebeca Girotti, abogada\.<\/span>/);
   assert.match(html, /asesoramiento jurídico con claridad, compromiso y atención personalizada\./);
@@ -143,11 +142,44 @@ test("usa seis iconos vectoriales distintos y un arco limitado a la mitad izquie
   assert.match(css, /@media \(max-width: 820px\)[\s\S]*?\.about::after\s*\{\s*display:\s*none/);
 });
 
-test("usa contacto directo y no contiene formulario", async () => {
-  const html = await read("index.html");
-  assert.match(html, /wa\.me\/542346533826/);
-  assert.match(html, /mailto:rebecagirottiabogada@gmail\.com/);
-  assert.doesNotMatch(html, /<form\b/i);
+test("cada enlace de contacto conserva el destinatario y un mensaje de consulta genérico", async () => {
+  const site = "https://www.abogadarebecagirotti.com.ar";
+  const message = encodeURIComponent("Hola, Dra. Rebeca Girotti. Quisiera solicitar una consulta.");
+  const whatsapp = `https://wa.me/542346533826?text=${message}`;
+  const email = "mailto:rebecagirottiabogada@gmail.com";
+  const expectedLinks = {
+    "index.html": [
+      ["Solicitar consulta", whatsapp],
+      ["Coordinar consulta", whatsapp],
+      ["Coordinar por WhatsApp", whatsapp],
+      ...Array.from({ length: 6 }, () => ["Consultar por esta área", whatsapp]),
+      ["Escribime para que podamos evaluar tu caso.", whatsapp],
+      ["Coordinar una consulta", whatsapp],
+      ["Consultar", whatsapp],
+      ["2346 533826", "tel:+542346533826"],
+      ["rebecagirottiabogada@gmail.com", email],
+      ["Instagram", "https://www.instagram.com/abogadarebecagirotti/"],
+      ["LinkedIn", "https://www.linkedin.com/in/rebeca-girotti-a81581283/"],
+      ["Desarrollado por ServicioTech", "https://www.serviciotech.com.ar/"],
+    ],
+    "privacidad.html": [["rebecagirottiabogada@gmail.com", email]],
+    "404.html": [],
+  };
+
+  for (const [page, expected] of Object.entries(expectedLinks)) {
+    const html = await read(page);
+    assert.doesNotMatch(html, /<form\b/i);
+    const external = [];
+    for (const [, attributes, content] of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const href = attributes.match(/\shref\s*=\s*(["'])(.*?)\1/i)?.[2];
+      assert.ok(href, `Enlace sin href entre comillas en ${page}`);
+      if (new URL(href, site).origin === site) continue;
+
+      const label = content.replace(/<[^>]*>|↗/g, " ").replace(/\s+/g, " ").trim();
+      external.push([label, href]);
+    }
+    assert.deepEqual(external.sort(), expected.sort(), `Revisar los destinos de ${page}`);
+  }
 });
 
 test("mantiene el footer sin navegación duplicada y acredita a ServicioTech", async () => {
