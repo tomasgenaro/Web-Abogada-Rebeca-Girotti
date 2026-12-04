@@ -1129,43 +1129,44 @@ a {
 .site-footer {
   color: rgba(255, 255, 255, 0.56);
   background: var(--ink-deep);
-  font-size: 0.69rem;
-}
-
-.footer-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  text-align: center;
 }
 
 .footer-main {
   display: grid;
-  grid-template-areas: "credit disclaimer" "legal legal";
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1fr;
+  justify-items: center;
   align-items: center;
-  gap: 34px 40px;
-  padding-top: 40px;
+  gap: 8px;
+  padding-block: 32px 16px;
 }
 
-.footer-main p,
-.footer-bottom p {
+.footer-main p {
   margin: 0;
 }
 
 .footer-disclaimer {
-  grid-area: disclaimer;
-  justify-self: end;
-  max-width: 510px;
-  text-align: right;
+  max-width: 430px;
 }
 
 .footer-bottom {
-  grid-area: legal;
-  min-height: 74px;
-  padding-top: 16px;
-  padding-bottom: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-privacy,
+.servicetech-credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer-privacy {
@@ -1178,37 +1179,21 @@ a {
 }
 
 .servicetech-credit {
-  grid-area: credit;
-  justify-self: start;
-  display: grid;
-  min-width: 180px;
-  grid-template-columns: 1fr auto;
-  column-gap: 16px;
-  padding: 9px 12px 9px 15px;
+  gap: 0.35em;
+  padding: 4px 8px;
   color: rgba(255, 255, 255, 0.57);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 12px;
-  transition: color 0.4s ease-in-out, background-color 0.4s ease-in-out, border-color 0.4s ease-in-out, transform 0.4s ease-in-out;
-}
-
-.servicetech-credit span {
-  grid-row: 1;
-  font-size: 0.65rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  transition: color 0.4s ease-in-out, background-color 0.4s ease-in-out, transform 0.4s ease-in-out;
 }
 
 .servicetech-credit strong {
-  grid-row: 2;
   color: var(--white);
-  font-size: 0.69rem;
   letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .servicetech-credit i {
-  grid-row: 1 / 3;
-  align-self: center;
   color: var(--lavender);
   font-style: normal;
   transition: transform 360ms var(--ease-out);
@@ -1218,7 +1203,6 @@ a {
 .servicetech-credit:focus-visible {
   color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.075);
-  border-color: rgba(200, 183, 204, 0.35);
   transform: scale(1.01);
 }
 
@@ -1813,66 +1797,6 @@ a {
 
   .social-links a {
     font-size: 0.82rem;
-  }
-
-  .site-footer {
-    font-size: 0.76rem;
-    line-height: 1.65;
-    text-align: center;
-  }
-
-  .footer-main {
-    grid-template-areas: "disclaimer" "legal" "credit";
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 8px;
-    padding-top: 32px;
-    padding-bottom: 16px;
-  }
-
-  .footer-disclaimer {
-    max-width: 430px;
-    justify-self: center;
-    text-align: center;
-  }
-
-  .footer-bottom {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0 14px;
-    min-height: 0;
-    padding: 0 0 8px;
-    border-top: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .footer-privacy,
-  .servicetech-credit {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .servicetech-credit {
-    justify-self: center;
-    min-width: 0;
-    gap: 0.35em;
-    padding: 4px 8px;
-    background: transparent;
-    border: 0;
-  }
-
-  .servicetech-credit span {
-    font-size: inherit;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-
-  .servicetech-credit strong {
-    font-size: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
   }
 
   .js [data-reveal] {
