@@ -163,7 +163,7 @@ test("cada enlace de contacto conserva el destinatario y un mensaje de consulta 
     ],
     "privacidad.html": [
       ["rebecagirottiabogada@gmail.com", email],
-      ["presentar un reclamo ante la Agencia de Acceso a la Información Pública", "https://www.argentina.gob.ar/servicio/denunciar-incumplimientos-de-la-ley-de-proteccion-de-datos-personales"],
+      ["Presentar un reclamo ante la AAIP", "https://www.argentina.gob.ar/servicio/denunciar-incumplimientos-de-la-ley-de-proteccion-de-datos-personales"],
     ],
     "404.html": [],
   };
