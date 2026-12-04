@@ -1,8 +1,6 @@
 name: Monitorear web pública
 
 on:
-  schedule:
-    - cron: '34 * * * *'
   workflow_dispatch:
   push:
     branches: [master]
