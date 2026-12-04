@@ -170,23 +170,26 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  document.querySelectorAll("a[href^='#']").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const targetId = link.getAttribute("href");
-      if (!targetId || targetId === "#") return;
+  function visitSection(target, behavior) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior, block: "start" });
+  }
 
-      const target = document.getElementById(targetId.slice(1));
+  document.querySelectorAll("a[href^='#']").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = document.getElementById(link.hash.slice(1));
       if (!target) return;
-
       event.preventDefault();
-      if (!target.hasAttribute("tabindex")) {
-        target.setAttribute("tabindex", "-1");
-        target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
-      }
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-      window.history.replaceState(null, "", targetId);
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      visitSection(target, reduceMotion.matches ? "instant" : "smooth");
     });
+  });
+
+  window.addEventListener("popstate", () => {
+    if (mobileMenu?.classList.contains("is-open")) closeMenu({ restoreFocus: false });
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => visitSection(target, "instant"));
   });
 
   document.querySelectorAll("[data-current-year]").forEach((element) => {
