@@ -149,13 +149,12 @@ test("cada enlace de contacto conserva el destinatario y un mensaje de consulta 
   const email = "mailto:rebecagirottiabogada@gmail.com";
   const expectedLinks = {
     "index.html": [
-      ["Solicitar consulta", whatsapp],
       ["Coordinar consulta", whatsapp],
       ["Coordinar por WhatsApp", whatsapp],
       ...Array.from({ length: 6 }, () => ["Consultar por esta área", whatsapp]),
       ["Escribime para que podamos evaluar tu caso.", whatsapp],
       ["Coordinar una consulta", whatsapp],
-      ["Consultar", whatsapp],
+      ["WhatsApp", whatsapp],
       ["2346 533826", "tel:+542346533826"],
       ["rebecagirottiabogada@gmail.com", email],
       ["Instagram", "https://www.instagram.com/abogadarebecagirotti/"],
