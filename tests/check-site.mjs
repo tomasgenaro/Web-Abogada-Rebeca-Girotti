@@ -104,8 +104,8 @@ test("aplica corrección ortotipográfica y redacción institucional", async () 
   assert.match(html, /Escribime para que podamos evaluar tu caso\./);
   assert.match(html, /Hola%2C%20Dra\.%20Rebeca%20Girotti\.%20Quisiera/);
   assert.doesNotMatch(html, /Hola%20Dra\./);
-  assert.match(privacy, /Actualmente, este sitio no instala cookies propias ni utiliza herramientas de medición\./);
-  assert.match(privacy, /Esta política se actualizará si el sitio incorpora/);
+  assert.match(privacy, /Cloudflare puede usar una cookie técnica/);
+  assert.match(privacy, /Cómo ejercer tus derechos/);
   assert.doesNotMatch(privacy, /Este texto deberá revisarse/);
 });
 
@@ -161,7 +161,10 @@ test("cada enlace de contacto conserva el destinatario y un mensaje de consulta 
       ["LinkedIn", "https://www.linkedin.com/in/rebeca-girotti-a81581283/"],
       ["Desarrollado por ServicioTech", "https://www.serviciotech.com.ar/"],
     ],
-    "privacidad.html": [["rebecagirottiabogada@gmail.com", email]],
+    "privacidad.html": [
+      ["rebecagirottiabogada@gmail.com", email],
+      ["presentar un reclamo ante la Agencia de Acceso a la Información Pública", "https://www.argentina.gob.ar/servicio/denunciar-incumplimientos-de-la-ley-de-proteccion-de-datos-personales"],
+    ],
     "404.html": [],
   };
 
