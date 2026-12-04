@@ -11,7 +11,6 @@
   --muted: #756d77;
   --line: rgba(46, 34, 48, 0.14);
   --line-light: rgba(255, 255, 255, 0.14);
-  --whatsapp: #25d366;
   --font-display: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
   --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --container: 1180px;
@@ -671,7 +670,7 @@ a {
 .about {
   isolation: isolate;
   overflow: hidden;
-  background: var(--paper-warm);
+  background: #f7f3ec;
 }
 
 .about::after {
@@ -749,7 +748,7 @@ a {
 
 /* Services */
 .services {
-  background: var(--white);
+  background: #fffcf7;
 }
 
 .services-intro {
@@ -783,7 +782,7 @@ a {
   gap: 20px;
   overflow: hidden;
   padding: 38px clamp(28px, 4vw, 52px) 34px;
-  background: var(--white);
+  background: #fffcf7;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   transition: transform 0.4s ease-in-out, background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
@@ -806,9 +805,8 @@ a {
 .service-card:hover,
 .service-card:focus-within {
   z-index: 2;
-  background: #fbf9fb;
+  background: #f7f1e9;
   box-shadow: var(--shadow-card);
-  transform: scale(1.01);
 }
 
 .service-card:hover::after,
@@ -915,9 +913,7 @@ a {
 
 /* Process */
 .process {
-  background:
-    radial-gradient(circle at 12% 90%, rgba(118, 91, 124, 0.07), transparent 33%),
-    var(--paper-warm);
+  background: #f6f1e9;
 }
 
 .process-grid {
@@ -932,17 +928,16 @@ a {
   min-height: 510px;
   overflow: hidden;
   padding: clamp(38px, 5vw, 62px);
-  color: var(--white);
-  background: linear-gradient(145deg, #2e2431, #211a24);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  background: #fffcf6;
+  border: 1px solid #dcd2ca;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 8px 30px rgba(55, 35, 47, .05);
   transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
 }
 
-.process-card:hover {
-  box-shadow: 0 34px 86px rgba(32, 22, 35, 0.18);
-  transform: scale(1.01);
+.process-card .eyebrow {
+  color: var(--plum-deep);
 }
 
 .process-card-content {
@@ -959,9 +954,9 @@ a {
   max-width: 440px;
   margin: 27px 0 35px;
   padding-bottom: 30px;
-  color: rgba(255, 255, 255, 0.61);
+  color: #685e64;
   font-size: 0.86rem;
-  border-bottom: 1px solid var(--line-light);
+  border-bottom: 1px solid #ded5ce;
 }
 
 .process-card dl {
@@ -971,11 +966,11 @@ a {
 }
 
 .process-card dt {
-  color: rgba(255, 255, 255, 0.46);
+  color: var(--plum-deep);
 }
 
 .process-card dd {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .process-rings {
@@ -984,7 +979,7 @@ a {
   bottom: -130px;
   width: 310px;
   height: 310px;
-  border: 1px solid rgba(200, 183, 204, 0.14);
+  border: 1px solid #ded2c7;
   border-radius: 50%;
   box-shadow: 0 0 0 42px rgba(200, 183, 204, 0.025), 0 0 0 83px rgba(200, 183, 204, 0.018);
   transition: transform 900ms var(--ease-out);
@@ -1024,7 +1019,7 @@ a {
 }
 
 .steps li:hover {
-  padding-left: 17px;
+  padding-left: 4px;
   background: rgba(255, 255, 255, 0.44);
 }
 
@@ -1233,41 +1228,44 @@ a {
 .whatsapp-float {
   position: fixed;
   z-index: 90;
-  right: 18px;
-  bottom: 18px;
   display: inline-flex;
-  min-height: 50px;
   align-items: center;
-  gap: 9px;
-  padding: 9px 15px 9px 11px;
-  color: var(--ink-deep);
-  background: var(--whatsapp);
-  border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 999px;
-  box-shadow: 0 14px 34px rgba(18, 74, 38, 0.28);
-  font-size: 0.7rem;
-  font-weight: 780;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 18px 6px 7px;
+  background: #fffaf3;
+  color: #3e3040;
+  border: 1px solid #d6c9d1;
+  box-shadow: 0 4px 18px rgba(45, 31, 43, .15);
+  font-size: .82rem;
+  font-weight: 650;
+  animation: none;
+  visibility: hidden;
   opacity: 0;
-  transform: translateY(16px) scale(0.95);
-  animation: whatsapp-in 650ms var(--ease-out) 1.2s forwards;
-  transition: bottom 500ms var(--ease-out), box-shadow 400ms var(--ease-out), transform 400ms var(--ease-out), background-color 250ms ease;
+  transform: translateY(5px);
+  transition: opacity 160ms ease, transform 160ms ease, box-shadow 160ms ease, visibility 160ms;
 }
-
-.whatsapp-float.is-footer-visible {
-  bottom: 96px;
-}
-
+.whatsapp-float.is-available { visibility: visible; opacity: 1; transform: none; }
 .whatsapp-float svg {
-  width: 26px;
-  height: 26px;
   fill: currentColor;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  color: white;
+  background: #24694e;
 }
-
-.whatsapp-float:hover {
-  background: #20bd5a;
-  box-shadow: 0 19px 43px rgba(18, 74, 38, 0.36);
-  transform: translateY(-3px) scale(1.01);
+.whatsapp-float:hover, .whatsapp-float:focus-visible {
+  color: #352536;
+  background: #fffdf9;
+  box-shadow: 0 6px 20px rgba(45, 31, 43, .21);
+  transform: none;
 }
+.whatsapp-float:focus-visible { outline: 3px solid #72576f; outline-offset: 3px; }
+.menu-open .whatsapp-float { visibility: hidden; opacity: 0; }
 
 /* Secondary pages */
 .legal-page {
@@ -1372,20 +1370,12 @@ a {
   100% { opacity: 0; transform: translate(-50%, 10px); }
 }
 
-@keyframes whatsapp-in {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
 @media (max-width: 1050px) {
   :root {
     --header-height: 72px;
   }
 
-  .desktop-nav,
-  .header-cta {
+  .desktop-nav {
     display: none;
   }
 
@@ -1866,6 +1856,8 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; transform: none; }
+
   *,
   *::before,
   *::after {
@@ -1877,8 +1869,7 @@ a {
   }
 
   .js [data-reveal],
-  .hero-entrance,
-  .whatsapp-float {
+  .hero-entrance {
     opacity: 1;
     transform: none;
   }

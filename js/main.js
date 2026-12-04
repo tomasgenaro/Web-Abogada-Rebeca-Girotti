@@ -193,14 +193,19 @@
     element.textContent = String(new Date().getFullYear());
   });
 
-  const footer = document.querySelector(".site-footer");
   const floatingContact = document.querySelector(".whatsapp-float");
-
-  if (footer && floatingContact && "IntersectionObserver" in window) {
-    const footerObserver = new IntersectionObserver(
-      ([entry]) => floatingContact.classList.toggle("is-footer-visible", entry.isIntersecting),
-      { threshold: 0.08 }
-    );
-    footerObserver.observe(footer);
+  if (floatingContact && "IntersectionObserver" in window) {
+    const sectionsWithContact = document.querySelectorAll(".hero, .contact, .site-footer");
+    const inView = new Set(sectionsWithContact);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      const show = inView.size === 0;
+      floatingContact.inert = !show;
+      floatingContact.classList.toggle("is-available", show);
+    });
+    sectionsWithContact.forEach(section => observer.observe(section));
   }
 })();
