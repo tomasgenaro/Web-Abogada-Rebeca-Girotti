@@ -1132,7 +1132,6 @@ a {
   font-size: 0.69rem;
 }
 
-.footer-main,
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -1141,8 +1140,12 @@ a {
 }
 
 .footer-main {
+  display: grid;
+  grid-template-areas: "credit disclaimer" "legal legal";
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 34px 40px;
   padding-top: 40px;
-  padding-bottom: 34px;
 }
 
 .footer-main p,
@@ -1151,11 +1154,14 @@ a {
 }
 
 .footer-disclaimer {
+  grid-area: disclaimer;
+  justify-self: end;
   max-width: 510px;
   text-align: right;
 }
 
 .footer-bottom {
+  grid-area: legal;
   min-height: 74px;
   padding-top: 16px;
   padding-bottom: 16px;
@@ -1172,6 +1178,8 @@ a {
 }
 
 .servicetech-credit {
+  grid-area: credit;
+  justify-self: start;
   display: grid;
   min-width: 180px;
   grid-template-columns: 1fr auto;
@@ -1775,46 +1783,64 @@ a {
     font-size: 0.82rem;
   }
 
-  .footer-main,
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 20px;
-  }
-
   .site-footer {
     font-size: 0.76rem;
     line-height: 1.65;
+    text-align: center;
   }
 
   .footer-main {
+    grid-template-areas: "disclaimer" "legal" "credit";
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
     padding-top: 32px;
-    padding-bottom: 26px;
+    padding-bottom: 16px;
   }
 
   .footer-disclaimer {
     max-width: 430px;
-    text-align: left;
+    justify-self: center;
+    text-align: center;
   }
 
   .footer-bottom {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 14px;
     min-height: 0;
-    padding-top: 22px;
-    padding-bottom: 28px;
+    padding: 0 0 8px;
+    border-top: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer-privacy,
+  .servicetech-credit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .servicetech-credit {
-    width: 100%;
-    min-height: 62px;
-    padding: 12px 15px 12px 17px;
+    justify-self: center;
+    min-width: 0;
+    gap: 0.35em;
+    padding: 4px 8px;
+    background: transparent;
+    border: 0;
   }
 
   .servicetech-credit span {
-    font-size: 0.65rem;
+    font-size: inherit;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .servicetech-credit strong {
-    font-size: 0.82rem;
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   .js [data-reveal] {
