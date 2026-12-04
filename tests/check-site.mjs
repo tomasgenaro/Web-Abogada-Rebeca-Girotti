@@ -101,7 +101,7 @@ test("aplica corrección ortotipográfica y redacción institucional", async () 
   assert.match(html, /<h3>Escribime por WhatsApp<\/h3>/);
   assert.match(html, /Contame brevemente el motivo de la consulta y tus datos de contacto\./);
   assert.doesNotMatch(html, /Escribinos|Contanos/);
-  assert.match(html, /Escribime para que podamos evaluar tu caso\./);
+  assert.match(html, /Escribime por WhatsApp<\/a>/);
   assert.match(html, /Hola%2C%20Dra\.%20Rebeca%20Girotti\.%20Quisiera/);
   assert.doesNotMatch(html, /Hola%20Dra\./);
   assert.match(privacy, /Cloudflare puede usar una cookie técnica/);
@@ -152,8 +152,8 @@ test("cada enlace de contacto conserva el destinatario y un mensaje de consulta 
       ["Coordinar consulta", whatsapp],
       ["Coordinar por WhatsApp", whatsapp],
       ...Array.from({ length: 6 }, () => ["Consultar por esta área", whatsapp]),
-      ["Escribime para que podamos evaluar tu caso.", whatsapp],
-      ["Coordinar una consulta", whatsapp],
+      ["Escribime por WhatsApp", whatsapp],
+      ["Coordinar por WhatsApp", whatsapp],
       ["WhatsApp", whatsapp],
       ["2346 533826", "tel:+542346533826"],
       ["rebecagirottiabogada@gmail.com", email],

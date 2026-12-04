@@ -1686,7 +1686,7 @@ a {
 
   .service-card a {
     flex-wrap: wrap;
-    font-size: 0.71rem;
+    font-size: 0.8125rem;
     line-height: 1.45;
   }
 
@@ -1698,8 +1698,13 @@ a {
   }
 
   .services-note a {
-    display: inline-block;
-    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .process {
@@ -1789,9 +1794,21 @@ a {
     overflow-wrap: anywhere;
   }
 
+  .contact-list > div:not(.social-links):has(> a) {
+    gap: 0;
+    padding-bottom: 8px;
+  }
+
+  .contact-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: 44px;
+  }
+
   .social-links {
     gap: 24px;
-    padding-top: 22px;
+    padding-top: 10px;
   }
 
   .social-links a {
